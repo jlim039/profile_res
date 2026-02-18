@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joel Lim — AI-Ready Data & Process Platforms</title>
+  <meta name="description" content="Shipping AI-Ready Data Products & Process Platforms for Organizations. AI & Innovation Lead at Temasek Holdings. Transforming traditional Data Governance to AI-ready data governance. Doctoral Candidate (SMU). Founder, Tessely & Valo (ride jockey app)." />
+  <style>
+    :root{
+      --radius:8px;
+      --max: 720px;
+    }
+    /* Dark (default): near-black, premium */
+    :root, [data-theme="dark"]{
+      /* Page */
+      --bg: #0b0f14;
+      --text: #e6e8ee;
+      --muted: #a3adbb;
+      --accent: #f2f4f8;
+
+      /* Surfaces */
+      --card: #111824;
+      --header-bg: rgba(11,15,20,.72);
+
+      /* Borders */
+      --line: rgba(255,255,255,.08);
+      --header-border: rgba(255,255,255,.06);
+      --card-border: rgba(255,255,255,.07);
+
+      /* Shadows */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+      /* Tags */
+      --tag-bg: rgba(255,255,255,.06);
+      --tag-border: rgba(255,255,255,.10);
+
+      --gradient-a: rgba(255,255,255,.06);
+      --gradient-b: rgba(255,255,255,.04);
+    }
+    [data-theme="light"]{
+      --bg:#ffffff;
+      --card:#fff;
+      --card-border:rgba(0,0,0,.08);
+      --muted:#5f666d;
+      --text:#111318;
+      --line:#e5e7e9;
+      --accent:#111318;
+      --shadow: 0 2px 12px rgba(0,0,0,.06);
+      --header-bg:rgba(255,255,255,.95);
+      --header-border:rgba(0,0,0,.06);
+      --gradient-a:transparent;
+      --gradient-b:transparent;
+      --tag-bg:rgba(0,0,0,.05);
+      --tag-border:rgba(0,0,0,.1);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:var(--text); text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:var(--max); margin:0 auto; padding:20px 36px 48px}
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:8px 0 18px;
+      position:sticky; top:0; backdrop-filter: blur(10px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      z-index: 10;
+    }
+    .theme-toggle{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:28px; height:28px; margin-left:10px; padding-left:10px;
+      font-size:0; color:var(--muted);
+      border:none; border-left:1px solid var(--line); border-radius:0;
+      background: transparent;
+      cursor:pointer;
+      font-family:inherit;
+      transition: color .2s ease;
+    }
+    .theme-toggle:hover{color:var(--text)}
+    .theme-toggle .theme-label{display:none}
+    .theme-toggle svg{width:14px; height:14px; flex-shrink:0; stroke-width:2}
+    .theme-toggle .icon-sun{display:none}
+    .theme-toggle .icon-moon{display:block}
+    [data-theme="light"] .theme-toggle .icon-sun{display:block}
+    [data-theme="light"] .theme-toggle .icon-moon{display:none}
+    .brand{display:flex; flex-direction:row; align-items:center; gap:12px; min-width:0}
+    .brand-photo{
+      width:48px; height:48px; border-radius:50%;
+      object-fit:cover;
+      border:1px solid var(--line);
+      flex-shrink:0;
+      opacity: 0.85;
+    }
+    .brand-text{display:flex; flex-direction:column; min-width:0}
+    .name{font-weight:700; letter-spacing:.2px; font-size:15px}
+    .role{font-size:11px; color:var(--muted); line-height:1.35}
+    nav{display:flex; flex-wrap:nowrap; gap:6px; align-items:center; justify-content:flex-end; flex-shrink:0}
+    .pill{
+      font-size:12px; padding:4px 0; white-space:nowrap;
+      color:var(--muted);
+      border:none; background:none; border-radius:0;
+      transition: color .2s ease;
+    }
+    .pill:hover{color:var(--text)}
+    .pill.primary{color:var(--accent); font-weight:600}
+
+    .hero{padding:20px 0 16px; max-width: 52ch}
+    h1{font-size:34px; line-height:1.12; margin:0 0 10px; letter-spacing:-0.6px; font-weight:700; max-width: 26ch; color: var(--accent)}
+    [data-theme="dark"] h1{ color: rgba(242,244,248,.94); }
+    .sub{
+      font-size:15px; color:var(--muted); max-width: 60ch;
+      margin:0 0 14px; line-height:1.5;
+    }
+    [data-theme="dark"] .sub{ color: rgba(163,173,187,.92); }
+    .cta{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0}
+    .btn{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 12px;
+      border-radius:4px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size:13px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.14);
+    }
+    .btn.primary{
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    [data-theme="dark"] .btn.primary{
+      background: rgba(242,244,248,.92);
+      color: #0b0f14;
+      border-color: transparent;
+    }
+    [data-theme="dark"] .btn.primary:hover{
+      background: rgba(242,244,248,1);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:8px;
+      margin-top:14px;
+    }
+    #work .grid{gap:10px}
+    .card{
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding:12px 14px;
+      box-shadow: none;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    [data-theme="dark"] .card{
+      background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.02),
+        rgba(0,0,0,.08)
+      ), var(--card);
+    }
+    [data-theme="dark"] .card:hover{
+      border-color: rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .card{ box-shadow: var(--shadow); }
+    .card.case{
+      padding:14px 18px;
+      cursor:pointer;
+    }
+    .card.case:hover{ border-color: var(--muted); }
+    .card.case p, .card.case li{line-height:1.4}
+    .case-research{opacity:.92; background: var(--tag-bg); border-color: var(--line)}
+    .case-research .case-outcome{font-weight:500}
+    .card h2{font-size:13px; margin:0 0 6px; letter-spacing:.2px; color:var(--accent); font-weight:600}
+    .card p, .card li{color:var(--muted); font-size:14px; line-height:1.45}
+    .kpi{display:flex; flex-direction:column; gap:6px}
+    .kpi .big{font-size:24px; font-weight:700; color:var(--text)}
+    .kpi .small{font-size:13px; color:var(--muted)}
+    .section{margin-top:20px}
+    #work{margin-top:28px}
+    .work-header{margin-bottom:12px}
+    .work-header h2{font-size:20px; margin:0 0 4px; font-weight:700; color:var(--accent)}
+    .work-framing{font-size:14px; color:var(--muted); margin:0 0 4px; max-width:50ch}
+    .work-more{font-size:11px; color:var(--muted); opacity:.75; margin:0}
+    .work-subsection{font-size:13px; font-weight:600; color:var(--muted); margin:14px 0 6px; letter-spacing:.02em; grid-column: 1 / -1}
+    .sectionTitle{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 8px}
+    .sectionTitle h2{font-size:20px; margin:0; font-weight:700; color:var(--accent)}
+    .sectionTitle span{font-size:12px; color:var(--muted)}
+    .case{grid-column: span 12}
+    .twoCol{grid-column: span 6}
+    .threeCol{grid-column: span 4}
+    .heroKpi{grid-column: span 3}
+    .tessely-card{grid-column: span 6; max-width: 520px}
+    @media (max-width: 860px){
+      h1{font-size:32px}
+      .twoCol{grid-column: span 12}
+      .threeCol{grid-column: span 12}
+      .heroKpi{grid-column: span 12}
+      .tessely-card{grid-column: span 12; max-width: none}
+      nav{display:none}
+      header{position:relative}
+    }
+    .metaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .tag{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--tag-border);
+      padding:5px 10px; border-radius:6px;
+      background: var(--tag-bg);
+    }
+    .case-face{margin-bottom:0}
+    .case h3{margin:0 0 6px; font-size:15px; font-weight:600; line-height:1.3}
+    .case-outcome{font-size:14px; font-weight:600; color:var(--text); margin:0 0 8px; line-height:1.4}
+    .case-bullets{margin:0 0 8px; padding-left:18px; font-size:14px; color:var(--muted); line-height:1.4}
+    .case-bullets li{margin-bottom:2px}
+    .case-link{font-size:12px; color:var(--muted); margin-top:6px; display:inline-block}
+    .case.expanded .case-link .link-expand{display:none}
+    .case.expanded .case-link .link-collapse{display:inline}
+    .case-link .link-collapse{display:none}
+    .case-details{
+      max-height:0; overflow:hidden; transition: max-height .4s ease;
+    }
+    .case.expanded .case-details{max-height:1200px}
+    .cols{display:grid; grid-template-columns: repeat(12,1fr); gap:14px}
+    .cols .col{grid-column: span 6}
+    @media (max-width: 860px){ .cols .col{grid-column: span 12} }
+    ul{margin:10px 0 0 18px; padding:0}
+    .muted{color:var(--muted)}
+    footer{margin-top:36px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+    .linkRow{display:flex; flex-wrap:wrap; gap:14px; margin-top:10px}
+    .linkRow a{border-bottom:1px dashed var(--muted)}
+    .research-block{grid-column: span 12; max-width: 100%}
+    .research-block h2{margin:0 0 8px}
+    .research-intro{margin:0 0 14px; color:var(--muted); font-size:14px; line-height:1.5}
+    .research-focus{font-size:13px; font-weight:600; color:var(--accent); margin:0 0 6px}
+    .research-list{margin:0 0 0 18px; padding:0; font-size:14px; color:var(--muted); line-height:1.45}
+    .research-list li{margin-bottom:4px}
+
+.credibility {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.credibility-logos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.credibility-logos img {
+  height: 20px;
+  width: auto;
+  max-height: 20px;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: grayscale(100%);
+  transition: opacity 0.2s ease;
+}
+
+.credibility-logos img:hover {
+  opacity: 0.75;
+}
+
+/* Dark mode logo visibility fix */
+[data-theme="dark"] .credibility-logos img{
+  opacity: 0.85;
+  filter: invert(1) grayscale(100%) brightness(1.1);
+  transition: opacity .2s ease, filter .2s ease;
+}
+
+[data-theme="dark"] .credibility-logos img:hover{
+  opacity: 1;
+  filter: invert(1) grayscale(0%) brightness(1.15);
+}
+
+.credibility-text {
+  display: none;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/joel_pic_2.png" alt="Joel Lim" class="brand-photo" width="56" height="56" />
+        <div class="brand-text">
+          <div class="name">Joel Lim</div>
+          <div class="role">AI & Innovation Lead • Doctoral Candidate (SMU)</div>
+        </div>
+      </div>
+      <nav>
+        <a class="pill" href="#work">Work</a>
+        <a class="pill" href="#research">Research</a>
+        <a class="pill" href="#startups">Startups</a>
+        <a class="pill primary" href="#contact">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="Toggle light/dark theme" id="theme-toggle" title="Toggle theme">
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+  <h1>
+    I build AI-ready data and process platforms for complex institutions.
+  </h1>
+
+  <p class="sub">
+    I lead end-to-end delivery—from prototype to production—across investment operations, governance, and enterprise workflows. My focus is simple: <strong>make AI usable, scalable, and trusted</strong> in environments where risk, auditability, and adoption actually matter.
+  </p>
+
+  <!-- CTA -->
+  <div class="cta">
+    <a class="btn primary" href="YOUR_RESUME_LINK.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="btn" href="#work">Flagship Work</a>
+    <a class="btn" href="mailto:jlim039@gmail.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/joel-lim-4b977859/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <!-- Credibility: logos below buttons -->
+  <div class="credibility">
+    <div class="credibility-logos">
+      <img src="assets/temasek-logo.png" alt="Temasek" />
+      <img src="assets/gic-logo.png" alt="GIC" />
+      <img src="assets/rolls-royce-logo.png" alt="Rolls-Royce" />
+    </div>
+  </div>
+</section>
+
+
+    <section class="section" id="work">
+      <div class="work-header">
+        <h2>Flagship Work</h2>
+        <p class="work-framing">Selected institutional interventions across execution, governance, and process intelligence.</p>
+        <p class="work-more">Additional work available upon request.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card case" id="case-01" role="button" tabindex="0" aria-expanded="false" aria-controls="case-01-details">
+          <div class="case-face">
+            <h3>Execution Infrastructure — E-Order Ticket for Cash Equity Trading</h3>
+            <p class="case-outcome">Built an internal execution layer to reduce OMS seat dependency.</p>
+            <ul class="case-bullets">
+              <li>Up to $8M/year cost avoidance</li>
+              <li>100+ users enabled without OMS/Bloomberg seats</li>
+              <li>Straight-through routing into OMS with audit traceability</li>
+            </ul>
+            <span class="case-link"><span class="link-expand">View case study →</span><span class="link-collapse">Show less</span></span>
+          </div>
+          <div class="case-details" id="case-01-details">
+          <div class="cols">
+            <div class="col">
+              <h2>Problem</h2>
+              <ul>
+                <li>OMS licenses cost ~$80K per seat per year.</li>
+                <li>Scaling to ~100 investment professionals would be ~$8M/year.</li>
+                <li>Manual workarounds reduced controls and auditability.</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Solution</h2>
+              <ul>
+                <li>Built an internal e-order ticket workflow: users submit structured orders via web UI.</li>
+                <li>Validation + mandatory fields enforced; orders routed automatically into OMS for execution.</li>
+                <li>Status updates and order history tracked end-to-end.</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Results</h2>
+              <ul>
+                <li>Up to <strong>$8M/year</strong> cost avoidance by reducing OMS seat requirements.</li>
+                <li>Straight-through routing from e-order ticket → OMS execution.</li>
+                <li><strong>100+ users</strong> enabled without issuing OMS terminals.</li>
+                <li>Improved controls, traceability, and audit readiness.</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Impact</h2>
+              <ul>
+                <li>Reduced dependency on OMS seats; enabled broader participation without tooling bottlenecks.</li>
+                <li>Delivered scalable, auditable workflow with straight-through execution.</li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="card case" id="case-02" role="button" tabindex="0" aria-expanded="false" aria-controls="case-02-details">
+          <div class="case-face">
+            <h3>AI-Ready Governance Architecture — From Compliance to Enablement</h3>
+            <p class="case-outcome">Redesigned governance from static compliance into AI-ready data architecture for production use cases.</p>
+            <ul class="case-bullets">
+              <li>Time-to-understand: 5 days → 2 hours</li>
+              <li>12 datasets / domains onboarded; 8 teams using governance outputs</li>
+              <li>Automated lineage, ontology, and quality signals</li>
+            </ul>
+            <span class="case-link"><span class="link-expand">View case study →</span><span class="link-collapse">Show less</span></span>
+          </div>
+          <div class="case-details" id="case-02-details">
+          <div class="cols">
+            <div class="col">
+              <h2>Context</h2>
+              <ul>
+                <li>Traditional governance was static compliance documentation.</li>
+                <li>Needed AI-ready data architecture for production AI across investment workflows.</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Intervention</h2>
+              <ul>
+                <li>Automated lineage discovery using metadata, usage patterns, and table-level relationships—reducing reliance on manual SME mapping.</li>
+                <li>Generated a domain ontology and data dictionary using AI-assisted extraction + validation workflows.</li>
+                <li>Implemented automated quality checks and trust signals to support AI use cases and audit requirements.</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Results</h2>
+              <ul>
+                <li>Time-to-understand reduced from <strong>5 days → 2 hours</strong></li>
+                <li>Coverage: <strong>12 datasets / domains</strong> onboarded</li>
+                <li>Adoption: <strong>8 teams</strong> using governance outputs</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h2>Why It Matters</h2>
+              <ul>
+                <li>Faster AI delivery with less downstream rework.</li>
+                <li>Less dependency on tribal knowledge.</li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="card case" id="case-03" role="button" tabindex="0" aria-expanded="false" aria-controls="case-03-details">
+          <div class="case-face">
+            <h3>Process Intelligence Platform — End-to-End Workflow Transparency</h3>
+            <p class="case-outcome">Made fragmented enterprise workflows observable, auditable, and automation-ready by reconstructing end-to-end event flows across systems.</p>
+            <ul class="case-bullets">
+              <li>Reconstructed workflows across databases + system logs to reveal true process paths</li>
+              <li>Identified bottlenecks, handoff failures, and control gaps across teams and tools</li>
+              <li>Integrated with orchestration layers to operationalize improvements and enforce controls</li>
+            </ul>
+            <span class="case-link"><span class="link-expand">View case study →</span><span class="link-collapse">Show less</span></span>
+          </div>
+          <div class="case-details" id="case-03-details">
+          <div class="cols">
+            <div class="col">
+              <h2>Problem</h2>
+              <ul>
+                <li>Enterprise workflows span many systems, so no one has end-to-end visibility.</li>
+                <li>Teams rely on tribal knowledge to explain "what happened", slowing audits and change.</li>
+                <li>Automation fails because the true process and handoffs are undocumented or wrong.</li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h2>Approach</h2>
+              <ul>
+                <li>Inferred relationships across fragmented databases/logs to connect events to the same workflow instance.</li>
+                <li>Reconstructed temporal sequences to generate end-to-end process maps (happy path + variants).</li>
+                <li>Produced a workflow event layer that can be consumed by orchestration and monitoring tools.</li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h2>Outputs</h2>
+              <ul>
+                <li>End-to-end workflow maps with variants, bottlenecks, and handoff points.</li>
+                <li>Traceability: which system produced which event, when, and how it propagated.</li>
+                <li>Control visibility: where checks happen, where they fail, and where they're missing.</li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h2>Why It Matters</h2>
+              <ul>
+                <li>Transparency: explain workflows end-to-end without hunting across systems.</li>
+                <li>Enablement: plug into orchestration tools to automate, enforce controls, and measure outcomes.</li>
+                <li>Audit readiness: event-level traceability supports review, controls, and change governance.</li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="card research-block">
+        <h2>Research &amp; Writing</h2>
+        <p class="research-intro">Focused on automated database connectivity, process discovery from fragmented enterprise data, and event sequence inference for AI-ready workflows.</p>
+        <h3 class="research-focus">Research Focus</h3>
+        <ul class="research-list">
+          <li><strong>Current work:</strong> automated process discovery from multi-database systems</li>
+          <li><strong>Conference target:</strong> ICPM</li>
+          <li><strong>Methodological focus:</strong> temporal modeling + database relationship inference</li>
+          <li>Translating research into enterprise AI deployment</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="startups">
+      <div class="sectionTitle">
+        <h2>Startups Founded</h2>
+        <span>Ventures I've built.</span>
+      </div>
+
+      <div class="grid">
+        <div class="card twoCol">
+          <h2>Tessely</h2>
+          <p class="muted">
+            Process intelligence initiative focused on automated process discovery and helping organizations connect data to understand end-to-end workflows.
+          </p>
+          <ul>
+            <li>Process discovery + data connectivity jumpstart</li>
+            <li>Who it helps: investment ops, finance, risk, platform teams</li>
+            <li>Status: pilot, R&amp;D, selective engagements</li>
+          </ul>
+          <div class="linkRow">
+            <a href="https://www.tessely.ai" target="_blank" rel="noopener">Website</a>
+          </div>
+        </div>
+        <div class="card twoCol">
+          <h2>Valo</h2>
+          <p class="muted">
+            Ride jockey app to help drunk people get home safely. We have 5 drivers helping more than 50 people get home daily instead of causing accidents.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="sectionTitle">
+        <h2>Contact</h2>
+        <span>Make it easy.</span>
+      </div>
+
+      <div class="grid">
+        <div class="card twoCol">
+          <h2>Reach me</h2>
+          <p class="muted">
+            For collaborations, institutional projects, or research discussions, email is best.
+          </p>
+          <div class="linkRow">
+            <a href="mailto:jlim039@gmail.com">jlim039@gmail.com</a>
+            <a href="https://www.linkedin.com/in/joel-lim-4b977859/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="card twoCol">
+          <h2>Short Bio</h2>
+          <p class="muted">
+            AI & Innovation Lead at Temasek Holdings, building enterprise AI systems from prototype to production. Previously at GIC. Doctoral Candidate (SMU) researching automated process discovery. Founder of Tessely and Valo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Joel Lim • Built for clarity, proof, and decision-speed.</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    (function() {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      var btn = document.getElementById("theme-toggle");
+      var label = btn && btn.querySelector(".theme-label");
+      function updateLabel() {
+        var isLight = document.documentElement.getAttribute("data-theme") === "light";
+        if (label) label.textContent = isLight ? "Dark" : "Light";
+      }
+      updateLabel();
+      if (btn) {
+        btn.addEventListener("click", function() {
+          var isLight = document.documentElement.getAttribute("data-theme") === "light";
+          var next = isLight ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("theme", next);
+          updateLabel();
+        });
+      }
+    })();
+
+    document.querySelectorAll(".card.case").forEach(function(card) {
+      card.addEventListener("click", function() {
+        var expanded = this.classList.toggle("expanded");
+        this.setAttribute("aria-expanded", expanded);
+      });
+    });
+  </script>
+</body>
+</html>
